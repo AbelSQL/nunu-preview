@@ -1,0 +1,158 @@
+/* ==========================================================================
+   THEME — typeface and colours for the whole site (loaded last).
+   Geometric sans (Jost), deep-navy text, royal-blue accents, light-grey
+   content areas, navy→blue gradient feature boxes and pill buttons.
+   Change the values in :root to re-colour everything.
+   ========================================================================== */
+:root {
+  --th-font: Jost, Futura, "Century Gothic", "Trebuchet MS", Helvetica, Arial, sans-serif;
+  --th-navy: #0f1d45;      /* headings */
+  --th-ink: #1f2a44;       /* body text */
+  --th-muted: #4d566b;     /* secondary text */
+  --th-blue: #3a62cf;      /* accent: rules, active states */
+  --th-grey: #f0f0f0;      /* content background */
+  --th-line: #d9dde6;      /* hairlines */
+  --th-grad: linear-gradient(90deg, #1b2766 0%, #2c4aa3 55%, #3d66d1 100%);
+
+  --font-body--family: var(--th-font);
+  --font-heading--family: var(--th-font);
+  --color-primary-button-background: #1c2b6e;
+
+  /* Home / New In tokens */
+  --pg-ink: var(--th-navy);
+  --pg-muted: var(--th-muted);
+  --pg-line: var(--th-line);
+  --pg-soft: #e5e7ec;
+  --pg-thread: var(--th-blue);
+}
+
+html, body { font-family: var(--th-font); color: var(--th-ink); }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom-color: var(--th-line); color: var(--th-navy); }
+.site-header nav { font-family: var(--th-font); font-weight: 500; font-size: 16px; }
+.site-header nav a[aria-current="page"] { text-decoration-color: var(--th-blue); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+/* Wordmark: heavy, wide-tracked capitals (Montserrat ExtraBold), bigger than before */
+.site-header { height: 100px; }
+.brand { gap: 16px; }
+.brand-logo { width: 62px; height: 62px; color: var(--th-navy); }
+.brand-text { gap: 7px; }
+.brand-mark {
+  font-family: Montserrat, var(--th-font); font-weight: 800; font-size: 34px; line-height: .9;
+  letter-spacing: .16em; color: var(--th-navy);
+}
+.brand-sub {
+  font-family: Montserrat, var(--th-font); font-weight: 700; font-size: 11.5px; line-height: 1;
+  letter-spacing: .2em; color: var(--th-navy);
+}
+@media (max-width: 749px) {
+  .site-header { height: auto; }
+  .brand { gap: 10px; }
+  .brand-logo { width: 42px; height: 42px; }
+  .brand-text { gap: 5px; }
+  .brand-mark { font-size: 22px; letter-spacing: .14em; }
+  .brand-sub { font-size: 7.5px; letter-spacing: .16em; }
+}
+.brand-thread { stroke: var(--th-blue); }
+@media (max-width: 749px) { .site-header nav { font-size: 13px; } }
+
+/* ---------- Headings: medium weight + short blue rule ---------- */
+.rw__title, .pg-h1, .pg-h2 { font-weight: 500; color: var(--th-navy); letter-spacing: -.01em; }
+.rw__title::after, .pg-h1::after, .pg-h2::after {
+  content: ""; display: block; width: 140px; height: 2px; margin-top: 22px; background: var(--th-blue);
+}
+.rw--js.is-revealed .rw__title, .rw--swap .rw__title { letter-spacing: -.01em !important; }
+.pg-h3 { font-weight: 500; color: var(--th-navy); }
+
+/* Body copy: darker navy-grey, roomier, like the reference */
+.rw__sub { color: var(--th-ink); font-size: 14px; line-height: 1.6; }
+.pg-lead { color: var(--th-ink); font-size: 17px; line-height: 1.65; }
+.pg-text { color: var(--th-ink); font-size: 14px; line-height: 1.65; }
+.pg-eyebrow, .rw__try-label { color: var(--th-blue); font-weight: 600; }
+
+/* ---------- Buttons: pills, bold uppercase ---------- */
+.pg-btn, .rw__cta, .rw__confirm, #export-bag {
+  border-radius: 999px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+}
+.pg-btn, .rw__cta, .rw__confirm, #export-bag { background: var(--th-grad); border-color: transparent; color: #fff; }
+.pg-btn { font-size: 13px; }
+.rw__cta { font-size: 13px; }
+.rw__confirm { font-size: 12px; }
+.pg-btn--ghost { background: #fff; color: var(--th-navy); border: 0; box-shadow: 0 6px 18px -8px rgb(15 29 69 / .35); }
+.pg-btn--ghost:hover { background: #fff; color: var(--th-blue); }
+.is-complete .rw__cta { background: var(--th-blue); }
+#export-bag { padding: 16px 24px; }
+
+/* ---------- Runway: no "In this look" panel — the stage uses the full width ---------- */
+runway-section .rw__panel { display: none !important; }
+runway-section .rw__grid { grid-template-columns: minmax(0, 1fr) !important; }
+/* soft spotlight behind the front model, fading to a cool grey at the edges */
+runway-section .rw__left {
+  background:
+    radial-gradient(ellipse 34% 62% at 50% 64%, rgb(255 255 255 / .95) 0%, rgb(255 255 255 / 0) 100%),
+    linear-gradient(180deg, #f3f3f5 0%, #eceef2 70%, #e4e6ec 100%);
+}
+/* a faint floor line the models stand on */
+runway-section .rw__stage::after {
+  content: ""; position: absolute; left: 6%; right: 6%; bottom: 14px; height: 1px; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(15 29 69 / .12) 20%, rgb(15 29 69 / .12) 80%, transparent);
+}
+@media (max-width: 749px) {
+  runway-section .rw__left { padding-bottom: 0; }
+}
+/* arrows + look ticks float over the bottom of the stage, so the stage (and models) get that height */
+@media (min-width: 750px) {
+  runway-section .rw__controls { position: absolute; left: 0; right: 0; bottom: 0; }
+  runway-section .rw__ticks { flex: 0 1 380px; }
+  runway-section .rw__auto { margin-left: auto; }   /* play + next sit at the right; the middle stays clear */
+  runway-section .rw__stage::after { display: none; }
+}
+
+/* ---------- Runway: tighter heading and controls so the models can be bigger ---------- */
+@media (min-width: 750px) {
+  runway-section { --rw-h: 40px; }
+  .rw__head { padding-top: 26px; }
+  .rw__title::after { margin-top: 12px; }
+  .rw__intro { gap: 8px; }
+  .rw__controls { padding-top: 0; padding-bottom: 12px; }
+}
+@media (max-width: 749px) {
+  .rw__head { padding-top: 20px; gap: 12px; }
+  .rw__title::after { margin-top: 10px; }
+}
+
+/* ---------- Men / Women switch ---------- */
+.rw__seg { border-color: var(--th-line); background: #fff; }
+.rw__seg-thumb { background: var(--th-grad); }
+.rw__seg-btn { font-weight: 600; }
+
+/* ---------- Home / New In ---------- */
+.pg-seg-thumb { background: var(--th-grad); }
+.pg-quote:hover { background: var(--th-grad); border-color: transparent; }
+.pg { background: var(--th-grey); }
+.pg-hero { background: #fff; }
+.pg-num, .pg-date, .pg-caption { color: var(--th-muted); }
+.pg-tag { background: var(--th-blue); }
+.pg-book { background: var(--th-grad); }
+.pg-book .pg-h2 { color: #fff; }
+.pg-book .pg-h2::after { background: rgb(255 255 255 / .7); }
+.pg-book .pg-eyebrow { color: rgb(255 255 255 / .8); }
+.pg-book .pg-eyebrow::before { background: rgb(255 255 255 / .8); }
+.pg-book .pg-lead { color: rgb(255 255 255 / .85); }
+.pg-book-btn { border-color: rgb(255 255 255 / .35); border-radius: 14px; }
+/* "Book online" (Google Calendar booking page) is the main action */
+a.pg-book-btn--main { background: #fff; color: var(--th-navy); border-color: #fff; }
+a.pg-book-btn--main small { color: var(--th-muted); }
+a.pg-book-btn--main:hover { background: #fff; box-shadow: 0 14px 30px -16px rgb(0 0 0 / .45); }
+.pg-book-embed {
+  grid-column: 1 / -1; margin-top: 8px; background: #fff; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 50px -30px rgb(0 0 0 / .5);
+}
+.pg-book-embed iframe { display: block; width: 100%; height: 680px; border: 0; }
+@media (max-width: 749px) { .pg-book-embed iframe { height: 760px; } }
+a.pg-book-btn:hover { color: var(--th-navy); }
+
+/* ---------- Styling bag ---------- */
+#bag-dialog { color: var(--th-ink); border-color: var(--th-line); border-radius: 12px; font-family: var(--th-font); }
+.bag-heading h2 { font-weight: 500; color: var(--th-navy); }
+#bag-status { background: var(--th-navy); border-radius: 999px; font-family: var(--th-font); }
