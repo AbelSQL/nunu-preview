@@ -10,9 +10,11 @@
   const NEEDLE = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="16" stroke-width="1.6"/><path d="M18 33V19l12 14V19" stroke-width="1.8" stroke-dasharray="2.4 2"/></svg>';
 
   /* A photo tile that falls back to a "coming soon" placeholder until the file exists. */
-  const photo = (src, alt, cls = '') => `
+  /* zoom (optional): { full, title, text } makes the tile open the photo viewer. */
+  const photo = (src, alt, cls = '', zoom = null) => `
     <figure class="pg-photo ${cls}">
       ${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : ''}
+      ${src && zoom ? `<button type="button" class="pg-zoom" data-zoom="${esc(zoom.full || src)}" data-title="${esc(zoom.title || '')}" data-text="${esc(zoom.text || '')}" aria-label="View whole photo: ${esc(zoom.title || alt)}"><span class="pg-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></button>` : ''}
       <span class="pg-photo-empty">${NEEDLE}<span>Photo coming soon</span></span>
     </figure>`;
 
@@ -186,7 +188,7 @@
           <h2 class="pg-h2" id="work-title">Our work</h2>
         </div>
         <div class="pg-gallery">
-          ${gallery.map((g) => `<div class="pg-gallery-item">${photo(g.photo, g.caption)}<p class="pg-caption">${esc(g.caption)}</p></div>`).join('')}
+          ${gallery.map((g) => `<div class="pg-gallery-item">${photo(g.photo, g.caption, '', { full: g.full, title: g.caption })}<p class="pg-caption">${esc(g.caption)}</p></div>`).join('')}
         </div>
       </section>
 
@@ -251,7 +253,7 @@
         ${s.items.length ? `<div class="pg-products">
           ${s.items.map((p) => `
             <article class="pg-product">
-              ${photo(p.photo, p.name, 'pg-product-photo')}
+              ${photo(p.photo, p.name, 'pg-product-photo', { full: p.full, title: p.name, text: p.description })}
               ${p.tag ? `<span class="pg-tag">${esc(p.tag)}</span>` : ''}
               <h2 class="pg-h3">${esc(p.name)}</h2>
               <p class="pg-text">${esc(p.description)}</p>
@@ -293,7 +295,7 @@
         ${(g.items || []).length ? `<div class="pg-products">
           ${g.items.map((p) => `
             <article class="pg-product">
-              ${photo(p.photo, p.name, 'pg-product-photo pg-product-photo--full')}
+              ${photo(p.photo, p.name, 'pg-product-photo pg-product-photo--full', { full: p.full, title: p.name, text: p.description })}
               ${p.tag ? `<span class="pg-tag">${esc(p.tag)}</span>` : ''}
               <h3 class="pg-h3">${esc(p.name)}</h3>
               <p class="pg-text">${esc(p.description)}</p>
@@ -330,6 +332,83 @@
           <span class="pg-teaser-more">${esc(nb.more || 'See the new clothes')}&nbsp;→</span>
         </span>
       </a>`;
+  }
+
+  /* ---------- Photo viewer: tap a photo to see the whole picture ---------- */
+  function setupViewer() {
+    const ICON = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'pg-lb';
+    dlg.setAttribute('aria-label', 'Photo viewer');
+    dlg.innerHTML = `
+      <div class="pg-lb-stage">
+        <img class="pg-lb-img" alt="" decoding="async">
+        <span class="pg-lb-spin" aria-hidden="true"></span>
+      </div>
+      <div class="pg-lb-bar">
+        <p class="pg-lb-cap"><strong></strong><span></span></p>
+        <p class="pg-lb-count" aria-live="polite"></p>
+      </div>
+      <button type="button" class="pg-lb-btn pg-lb-close" aria-label="Close">${ICON('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
+      <button type="button" class="pg-lb-btn pg-lb-prev" aria-label="Previous photo">${ICON('<path d="M15 5l-7 7 7 7"/>')}</button>
+      <button type="button" class="pg-lb-btn pg-lb-next" aria-label="Next photo">${ICON('<path d="M9 5l7 7-7 7"/>')}</button>`;
+    document.body.append(dlg);
+    const img = dlg.querySelector('.pg-lb-img');
+    const capT = dlg.querySelector('.pg-lb-cap strong');
+    const capX = dlg.querySelector('.pg-lb-cap span');
+    const count = dlg.querySelector('.pg-lb-count');
+    let list = [], i = 0, opener = null;
+
+    const show = (k) => {
+      i = (k + list.length) % list.length;
+      const b = list[i];
+      dlg.classList.add('is-loading');
+      img.onload = () => dlg.classList.remove('is-loading');
+      img.onerror = () => dlg.classList.remove('is-loading');
+      img.src = b.dataset.zoom;
+      img.alt = b.dataset.title || '';
+      capT.textContent = b.dataset.title || '';
+      capX.textContent = b.dataset.text || '';
+      count.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
+      dlg.classList.toggle('is-single', list.length < 2);
+      // warm the next photo so swiping feels instant
+      if (list.length > 1) { const n = new Image(); n.src = list[(i + 1) % list.length].dataset.zoom; }
+    };
+    const open = (btn) => {
+      const scope = btn.closest('[data-svc-panel], .pg-gallery, .pg-products') || document;
+      list = [...scope.querySelectorAll('.pg-photo:not(.is-missing) .pg-zoom')];
+      opener = btn;
+      show(Math.max(0, list.indexOf(btn)));
+      document.documentElement.classList.add('pg-lb-open');
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    };
+    const close = () => { if (dlg.open) dlg.close(); };
+    dlg.addEventListener('close', () => {
+      document.documentElement.classList.remove('pg-lb-open');
+      img.removeAttribute('src');
+      opener?.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.pg-zoom');
+      if (b) { e.preventDefault(); open(b); }
+    });
+    dlg.querySelector('.pg-lb-close').addEventListener('click', close);
+    dlg.querySelector('.pg-lb-prev').addEventListener('click', () => show(i - 1));
+    dlg.querySelector('.pg-lb-next').addEventListener('click', () => show(i + 1));
+    // tap the dark space around the photo to close
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.classList.contains('pg-lb-stage')) close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
+    // swipe left / right on phones
+    let sx = 0, sy = 0, st = 0;
+    dlg.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (list.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && Date.now() - st < 800) show(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   /* ---------- Tabs ---------- */
@@ -372,6 +451,7 @@
   const habesha = document.querySelector('[data-habesha]');
   if (habesha) renderHabesha(habesha);
   if (newIn) renderNewIn(newIn);
+  setupViewer();
   window.addEventListener('hashchange', route);
   route();
 })();

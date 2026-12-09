@@ -115,7 +115,8 @@ window.SITE = {
 };
 
 // UNDER THE HABESHA RUNWAY — two options with photos added by the owner.
-//   Put pictures in assets/habesha/ and write the file name in "photo".
+//   Put pictures in assets/habesha/ and write the file name in "photo" (the tile).
+//   "full" (optional) is the whole, uncropped picture shown when the photo is tapped.
 //   Copy a { … } block to add one, delete a block to remove it.
 window.HABESHA = {
   title: 'Explore the collection',
@@ -126,22 +127,22 @@ window.HABESHA = {
       label: 'Nunu Habesha Ethiopian Fashion Clothes and Designs',
       short: 'Clothes & Designs',
       items: [
-        { name: 'Pink blossom kemis', description: 'White kemis with pink floral tibeb and matching netela.', photo: 'assets/habesha/design-1.jpg' },
-        { name: 'Royal blue gown', description: 'Fitted white gown with blue and silver tibeb and netela.', photo: 'assets/habesha/design-2.jpg' },
-        { name: 'Matching couple set', description: 'His and hers outfits with red tibeb embroidery.', photo: 'assets/habesha/design-3.jpg' },
-        { name: "Men's gold shirt", description: 'White shirt with rich gold embroidery at the collar and cuffs.', photo: 'assets/habesha/design-4.jpg' },
-        { name: "Men's modern tibeb shirt", description: 'White shirt with a bold red, gold and black design.', photo: 'assets/habesha/design-5.jpg' },
-        { name: 'Lilac netela look', description: 'White dress with lilac tibeb and a matching netela.', photo: 'assets/habesha/design-6.jpg' },
-        { name: 'Rainbow tibeb kemis', description: 'Long kemis with a colourful tibeb panel and cross.', photo: 'assets/habesha/design-7.jpg' },
-        { name: 'Black tibeb kemis', description: 'White kemis with black tibeb and gold accents.', photo: 'assets/habesha/design-8.jpg' },
-        { name: 'Coral tibeb dresses', description: 'Long-sleeve and sleeveless dresses with coral tibeb.', photo: 'assets/habesha/design-9.jpg' },
-        { name: 'Golden yellow kemis', description: 'White kemis with bright yellow tibeb.', photo: 'assets/habesha/design-10.jpg' },
-        { name: 'Green geometric kemis', description: 'White kemis with a green geometric tibeb border.', photo: 'assets/habesha/design-11.jpg' },
-        { name: 'Red and green floral kemis', description: 'White kemis with red and green floral embroidery.', photo: 'assets/habesha/design-12.jpg' },
-        { name: 'Red and purple tibeb kemis', description: 'White kemis with red and purple tibeb and sash.', photo: 'assets/habesha/design-13.jpg' },
-        { name: 'Teal diamond kemis', description: 'White kemis with a teal diamond tibeb panel.', photo: 'assets/habesha/design-14.jpg' },
-        { name: 'Striped woven poncho', description: 'Red, black and grey striped poncho.', photo: 'assets/habesha/design-15.jpg' },
-        { name: "Men's green tibeb jacket", description: 'White jacket with green and gold embroidery.', photo: 'assets/habesha/design-16.jpg' },
+        { name: 'Pink blossom kemis', description: 'White kemis with pink floral tibeb and matching netela.', photo: 'assets/habesha/design-1.jpg', full: 'assets/habesha/design-1-full.jpg' },
+        { name: 'Royal blue gown', description: 'Fitted white gown with blue and silver tibeb and netela.', photo: 'assets/habesha/design-2.jpg', full: 'assets/habesha/design-2-full.jpg' },
+        { name: 'Matching couple set', description: 'His and hers outfits with red tibeb embroidery.', photo: 'assets/habesha/design-3.jpg', full: 'assets/habesha/design-3-full.jpg' },
+        { name: "Men's gold shirt", description: 'White shirt with rich gold embroidery at the collar and cuffs.', photo: 'assets/habesha/design-4.jpg', full: 'assets/habesha/design-4-full.jpg' },
+        { name: "Men's modern tibeb shirt", description: 'White shirt with a bold red, gold and black design.', photo: 'assets/habesha/design-5.jpg', full: 'assets/habesha/design-5-full.jpg' },
+        { name: 'Lilac netela look', description: 'White dress with lilac tibeb and a matching netela.', photo: 'assets/habesha/design-6.jpg', full: 'assets/habesha/design-6-full.jpg' },
+        { name: 'Rainbow tibeb kemis', description: 'Long kemis with a colourful tibeb panel and cross.', photo: 'assets/habesha/design-7.jpg', full: 'assets/habesha/design-7-full.jpg' },
+        { name: 'Black tibeb kemis', description: 'White kemis with black tibeb and gold accents.', photo: 'assets/habesha/design-8.jpg', full: 'assets/habesha/design-8-full.jpg' },
+        { name: 'Coral tibeb dresses', description: 'Long-sleeve and sleeveless dresses with coral tibeb.', photo: 'assets/habesha/design-9.jpg', full: 'assets/habesha/design-9-full.jpg' },
+        { name: 'Golden yellow kemis', description: 'White kemis with bright yellow tibeb.', photo: 'assets/habesha/design-10.jpg', full: 'assets/habesha/design-10-full.jpg' },
+        { name: 'Green geometric kemis', description: 'White kemis with a green geometric tibeb border.', photo: 'assets/habesha/design-11.jpg', full: 'assets/habesha/design-11-full.jpg' },
+        { name: 'Red and green floral kemis', description: 'White kemis with red and green floral embroidery.', photo: 'assets/habesha/design-12.jpg', full: 'assets/habesha/design-12-full.jpg' },
+        { name: 'Red and purple tibeb kemis', description: 'White kemis with red and purple tibeb and sash.', photo: 'assets/habesha/design-13.jpg', full: 'assets/habesha/design-13-full.jpg' },
+        { name: 'Teal diamond kemis', description: 'White kemis with a teal diamond tibeb panel.', photo: 'assets/habesha/design-14.jpg', full: 'assets/habesha/design-14-full.jpg' },
+        { name: 'Striped woven poncho', description: 'Red, black and grey striped poncho.', photo: 'assets/habesha/design-15.jpg', full: 'assets/habesha/design-15-full.jpg' },
+        { name: "Men's green tibeb jacket", description: 'White jacket with green and gold embroidery.', photo: 'assets/habesha/design-16.jpg', full: 'assets/habesha/design-16-full.jpg' },
       ],
     },
     {
