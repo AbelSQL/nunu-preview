@@ -214,8 +214,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 .pg-photo-empty { text-align: center; padding: 0 10px; }
 
-/* Habesha collection: real photos fill the whole tile (products use cut-outs) */
-.pg-product-photo--full img { object-fit: cover; object-position: 50% 0; padding: 0; }
+/* Habesha collection: real photos (products use cut-outs) */
+.pg-product-photo--full img { object-fit: cover; padding: 0; }
+
+/* Whole photo always visible: a photo whose shape differs from its tile is fitted, not cropped,
+   over a soft blurred copy of itself */
+.pg-photo.is-fit img { object-fit: contain; object-position: 50% 50%; }
+.pg-photo.is-fit::before {
+  content: ''; position: absolute; inset: -16px; pointer-events: none;
+  background: var(--fit-bg) center / cover no-repeat; filter: blur(14px) brightness(.92);
+  opacity: 0; transition: opacity .6s;
+}
+.pg-photo.is-fit.is-loaded::before { opacity: 1; }
+.pg-service .pg-photo { aspect-ratio: 16 / 9; }
+.pg-photo.is-fit:hover img, .pg-service:hover .pg-photo.is-fit img, .pg-teaser:hover .pg-photo.is-fit img,
+.pg-gallery-item:hover .pg-photo.is-fit img, .pg-product:hover .pg-photo.is-fit img { transform: none; }
 .pg-product-photo--full { border-radius: 10px; }
 
 /* ---------- Photo viewer (tap a photo to see all of it) ---------- */

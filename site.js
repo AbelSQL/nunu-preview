@@ -18,11 +18,26 @@
       <span class="pg-photo-empty">${NEEDLE}<span>Photo coming soon</span></span>
     </figure>`;
 
+  /* Show the whole photo: when its shape differs from the tile, fit it inside
+     (no cropping) and fill the spare space with a soft blurred copy of it. */
+  function fitPhoto(fig, img) {
+    if (fig.dataset.fit || getComputedStyle(img).objectFit !== 'cover') return;
+    fig.dataset.fit = '1';
+    const nr = img.naturalWidth / img.naturalHeight;
+    const ar = getComputedStyle(fig).aspectRatio.split('/').map(parseFloat);
+    const br = fig.clientWidth && fig.clientHeight ? fig.clientWidth / fig.clientHeight
+      : ar[0] / (ar[1] || 1);
+    if (!br) { delete fig.dataset.fit; return; }
+    if (!nr || Math.abs(nr / br - 1) < 0.03) return;            // same shape: nothing is cut off
+    fig.classList.add('is-fit');
+    fig.style.setProperty('--fit-bg', `url("${(img.currentSrc || img.src).replace(/"/g, '%22')}")`);
+  }
+
   function wirePhotos(root) {
     root.querySelectorAll('.pg-photo').forEach((fig) => {
       const img = fig.querySelector('img');
       if (!img) { fig.classList.add('is-missing'); return; }
-      const ok = () => fig.classList.add('is-loaded');
+      const ok = () => { fitPhoto(fig, img); fig.classList.add('is-loaded'); };
       const bad = () => fig.classList.add('is-missing');
       if (img.complete) (img.naturalWidth ? ok : bad)();
       img.addEventListener('load', ok);

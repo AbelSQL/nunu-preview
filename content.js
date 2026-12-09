@@ -57,9 +57,9 @@ window.SITE = {
     link: '#looks',
     more: 'Try the look',
     models: [
-      'assets/women-habesha/look-4.png',
-      'assets/men-habesha/look-3.png',
-      'assets/women-habesha/look-5.png',
+      'assets/women-habesha/look-4.webp',
+      'assets/men-habesha/look-3.webp',
+      'assets/women-habesha/look-5.webp',
     ],
   },
 

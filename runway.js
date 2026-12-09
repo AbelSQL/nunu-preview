@@ -36,7 +36,7 @@
   };
 
   // Men's looks: Habesha clothes — transparent cut-outs in assets/men-habesha (9:16, feet at the bottom).
-  const M = (n, w, h) => ({ img: `assets/men-habesha/look-${n}.png`, w, h });
+  const M = (n, w, h) => ({ img: `assets/men-habesha/look-${n}.webp`, w, h });
   const MEN_LOOKS = [
     { key: 'mClassic1', name: 'Classic Tibeb', ...M(1, 420, 747), items: [
       { kind: 'top', type: 'Habesha shirt', name: 'White tunic with tibeb placket', pin: [52, 30] },
@@ -59,7 +59,7 @@
   ];
 
   // Women's looks: Habesha dress — transparent cut-outs in assets/women-habesha (9:16, feet at the bottom).
-  const W = (n, w, h) => ({ img: `assets/women-habesha/look-${n}.png`, w, h });
+  const W = (n, w, h) => ({ img: `assets/women-habesha/look-${n}.webp`, w, h });
   // (looks 1 and 2 of the picture are turned to the side, so only the four front-facing women are used)
   const WOMEN_LOOKS = [
     { key: 'wMeskel3', name: 'Meskel Cream', ...W(3, 273, 486), items: [
