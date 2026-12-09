@@ -127,8 +127,6 @@ window.HABESHA = {
       label: 'Nunu Habesha Ethiopian Fashion Clothes and Designs',
       short: 'Clothes & Designs',
       items: [
-        { name: 'Pink blossom kemis', description: 'White kemis with pink floral tibeb and matching netela.', photo: 'assets/habesha/design-1.jpg', full: 'assets/habesha/design-1-full.jpg' },
-        { name: 'Royal blue gown', description: 'Fitted white gown with blue and silver tibeb and netela.', photo: 'assets/habesha/design-2.jpg', full: 'assets/habesha/design-2-full.jpg' },
         { name: 'Matching couple set', description: 'His and hers outfits with red tibeb embroidery.', photo: 'assets/habesha/design-3.jpg', full: 'assets/habesha/design-3-full.jpg' },
         { name: "Men's gold shirt", description: 'White shirt with rich gold embroidery at the collar and cuffs.', photo: 'assets/habesha/design-4.jpg', full: 'assets/habesha/design-4-full.jpg' },
         { name: "Men's modern tibeb shirt", description: 'White shirt with a bold red, gold and black design.', photo: 'assets/habesha/design-5.jpg', full: 'assets/habesha/design-5-full.jpg' },
