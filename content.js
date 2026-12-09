@@ -172,10 +172,8 @@ window.HABESHA = {
       label: 'Jewelry',
       short: 'Jewelry',
       items: [
-        { name: 'New piece', description: 'Photo and details coming soon.', photo: 'assets/habesha/jewelry-1.jpg' },
-        { name: 'New piece', description: 'Photo and details coming soon.', photo: 'assets/habesha/jewelry-2.jpg' },
-        { name: 'New piece', description: 'Photo and details coming soon.', photo: 'assets/habesha/jewelry-3.jpg' },
-        { name: 'New piece', description: 'Photo and details coming soon.', photo: 'assets/habesha/jewelry-4.jpg' },
+        { name: 'Gold dome jewelry set', description: 'Necklace, earrings and ring with gold dome pendants.', photo: 'assets/habesha/jewelry-1.jpg' },
+        { name: 'Gold medallion jewelry set', description: 'Large engraved pendant with matching earrings and ring.', photo: 'assets/habesha/jewelry-2.jpg' },
       ],
     },
   ],
