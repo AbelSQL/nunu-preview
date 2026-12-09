@@ -213,3 +213,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .pg-gallery-item:hover .pg-photo img, .pg-product:hover .pg-product-photo img { transform: none; }
 }
 .pg-photo-empty { text-align: center; padding: 0 10px; }
+
+/* Habesha collection: real photos fill the whole tile (products use cut-outs) */
+.pg-product-photo--full img { object-fit: cover; object-position: 50% 0; padding: 0; }
+.pg-product-photo--full { border-radius: 10px; }

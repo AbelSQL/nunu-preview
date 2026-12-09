@@ -293,7 +293,7 @@
         ${(g.items || []).length ? `<div class="pg-products">
           ${g.items.map((p) => `
             <article class="pg-product">
-              ${photo(p.photo, p.name, 'pg-product-photo')}
+              ${photo(p.photo, p.name, 'pg-product-photo pg-product-photo--full')}
               ${p.tag ? `<span class="pg-tag">${esc(p.tag)}</span>` : ''}
               <h3 class="pg-h3">${esc(p.name)}</h3>
               <p class="pg-text">${esc(p.description)}</p>
