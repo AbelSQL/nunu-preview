@@ -1,11 +1,11 @@
 /* ==========================================================================
    THEME — typeface and colours for the whole site (loaded last).
-   Geometric sans (Jost), deep-navy text, royal-blue accents, light-grey
+   Clean, friendly sans (Figtree, in the spirit of the Starbucks site), deep-navy text, royal-blue accents, light-grey
    content areas, navy→blue gradient feature boxes and pill buttons.
    Change the values in :root to re-colour everything.
    ========================================================================== */
 :root {
-  --th-font: Jost, Futura, "Century Gothic", "Trebuchet MS", Helvetica, Arial, sans-serif;
+  --th-font: Figtree, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --th-navy: #0f1d45;      /* headings */
   --th-ink: #1f2a44;       /* body text */
   --th-muted: #4d566b;     /* secondary text */
@@ -32,26 +32,26 @@ html, body { font-family: var(--th-font); color: var(--th-ink); }
 .site-header { border-bottom-color: var(--th-line); color: var(--th-navy); }
 .site-header nav { font-family: var(--th-font); font-weight: 500; font-size: 16px; }
 .site-header nav a[aria-current="page"] { text-decoration-color: var(--th-blue); text-decoration-thickness: 3px; text-underline-offset: 8px; }
-/* Wordmark: heavy, wide-tracked capitals (Montserrat ExtraBold), bigger than before */
+/* Wordmark: big, heavy capitals in Figtree, tight tracking like the Starbucks wordmark */
 .site-header { height: 100px; }
 .brand { gap: 16px; }
 .brand-logo { width: 62px; height: 62px; color: var(--th-navy); }
 .brand-text { gap: 7px; }
 .brand-mark {
-  font-family: Montserrat, var(--th-font); font-weight: 800; font-size: 34px; line-height: .9;
-  letter-spacing: .16em; color: var(--th-navy);
+  font-family: var(--th-font); font-weight: 900; font-size: 52px; line-height: .85;
+  letter-spacing: .04em; color: var(--th-navy);
 }
 .brand-sub {
-  font-family: Montserrat, var(--th-font); font-weight: 700; font-size: 11.5px; line-height: 1;
-  letter-spacing: .2em; color: var(--th-navy);
+  font-family: var(--th-font); font-weight: 700; font-size: 12px; line-height: 1;
+  letter-spacing: .14em; color: var(--th-navy);
 }
 @media (max-width: 749px) {
   .site-header { height: auto; }
   .brand { gap: 10px; }
   .brand-logo { width: 42px; height: 42px; }
   .brand-text { gap: 5px; }
-  .brand-mark { font-size: 22px; letter-spacing: .14em; }
-  .brand-sub { font-size: 7.5px; letter-spacing: .16em; }
+  .brand-mark { font-size: 34px; letter-spacing: .04em; }
+  .brand-sub { font-size: 8px; letter-spacing: .12em; }
 }
 .brand-thread { stroke: var(--th-blue); }
 @media (max-width: 749px) { .site-header nav { font-size: 13px; } }
