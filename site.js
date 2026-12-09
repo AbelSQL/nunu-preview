@@ -69,14 +69,6 @@
     }).join('');
   }
 
-  /* "Request a quote": WhatsApp if set, otherwise email, otherwise the booking section. */
-  function quoteLink(c, service) {
-    const wa = String(c.whatsapp || '').replace(/[^\d]/g, '');
-    if (wa) return { href: `https://wa.me/${wa}?text=${encodeURIComponent(`Hello! I would like a quote for: ${service}`)}`, ext: true };
-    if (c.email) return { href: `mailto:${c.email}?subject=${encodeURIComponent(`Quote request: ${service}`)}`, ext: false };
-    return { href: '#book', ext: false };
-  }
-
   function serviceGroupsHTML(groups, c) {
     if (!groups.length) return '';
     const tabs = groups.map((g, i) => `
@@ -88,19 +80,15 @@
       <div class="pg-svc-panel" role="tabpanel" id="${esc(g.id)}" aria-labelledby="tab-${esc(g.id)}" data-svc-panel="${esc(g.id)}"${i ? ' hidden' : ''}>
         <p class="pg-text pg-svc-intro">${esc(g.intro)}</p>
         <div class="pg-services">
-          ${(g.items || []).map((s, k) => {
-            const q = quoteLink(c, s.title);
-            return `
+          ${(g.items || []).map((s, k) => `
             <article class="pg-service">
               ${photo(s.photo, s.title)}
               <div class="pg-service-body">
                 <p class="pg-num">${String(k + 1).padStart(2, '0')}</p>
                 <h3 class="pg-h3">${esc(s.title)}</h3>
                 <p class="pg-text">${esc(s.text)}</p>
-                <a class="pg-quote" href="${esc(q.href)}"${q.ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>Request a quote<span class="pg-sr"> for ${esc(s.title)}</span></a>
               </div>
-            </article>`;
-          }).join('')}
+            </article>`).join('')}
         </div>
       </div>`).join('');
     return `

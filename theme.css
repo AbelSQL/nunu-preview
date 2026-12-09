@@ -128,7 +128,6 @@ runway-section .rw__stage::after {
 
 /* ---------- Home / New In ---------- */
 .pg-seg-thumb { background: var(--th-grad); }
-.pg-quote:hover { background: var(--th-grad); border-color: transparent; }
 .pg { background: var(--th-grey); }
 .pg-hero { background: #fff; }
 .pg-num, .pg-date, .pg-caption { color: var(--th-muted); }
