@@ -33,6 +33,12 @@
   const mapsLink = (address) => address
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : '';
 
+  /* Opening hours: a single line, or a list shown one per line. */
+  const hoursHTML = (h) => {
+    const lines = (Array.isArray(h) ? h : [h]).map((l) => String(l || '').trim()).filter(Boolean);
+    return lines.length ? lines.map(esc).join('<br>') : 'Opening hours coming soon';
+  };
+
   function contactButtons(c) {
     const digits = (s) => String(s || '').replace(/[^\d+]/g, '');
     const items = [
@@ -150,7 +156,7 @@
           </div>
         </div>
         ${h.logo
-          ? `<div class="pg-hero-logo"><img src="${esc(h.logo)}" alt="Nunu Fashion, Alteration and Embroidery logo" width="699" height="720" decoding="async" fetchpriority="high"></div>`
+          ? `<div class="pg-hero-logo"><img src="${esc(h.logo)}" alt="Nunu Fashion, Alteration and Embroidery logo" width="756" height="760" decoding="async" fetchpriority="high"></div>`
           : photo(h.photo, 'Inside the Nunu studio', 'pg-hero-photo')}
       </section>
 
@@ -191,7 +197,7 @@
           <p class="pg-lead">Call or email us with what you need altered, repaired or embroidered and we will find a time that suits you.</p>
           <dl class="pg-book-info">
             <div><dt>Visit</dt><dd>${c.address ? `<a class="pg-addr" href="${esc(mapsLink(c.address))}" target="_blank" rel="noopener noreferrer">${esc(c.address)}</a>` : 'Address coming soon'}</dd></div>
-            <div><dt>Hours</dt><dd>${c.hours ? esc(c.hours) : 'Opening hours coming soon'}</dd></div>
+            <div><dt>Hours</dt><dd>${hoursHTML(c.hours)}</dd></div>
           </dl>
         </div>
         <div class="pg-book-actions">

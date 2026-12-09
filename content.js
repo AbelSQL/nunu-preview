@@ -28,7 +28,7 @@ window.SITE = {
     phone: '',        // e.g. '+1 555 123 4567'
     email: '',        // e.g. 'hello@yourshop.com'
     address: '3817 S George Mason Dr, Falls Church, VA 22041',
-    hours: '',        // e.g. 'Mon–Sat · 10:00–18:00'
+    hours: ['Monday – Saturday: 10 am – 5 pm', 'Sunday: Closed'],   // one line per entry
   },
 
   hero: {
@@ -37,7 +37,7 @@ window.SITE = {
     text: 'Expert alterations, hand-finished embroidery and repairs for everyday clothes, special-occasion wear and traditional Habesha dress.',
     photo: 'assets/home/hero.jpg',
     // The logo shown big on the green band at the top of Home (used instead of the photo).
-    logo: 'assets/logo/nunu-logo.webp',
+    logo: 'assets/logo/nunu-logo-card.webp',
   },
 
   // "New Brand Clothes for Men and Women" tab, and its card on Home under "Our services".
@@ -76,7 +76,6 @@ window.SITE = {
         { title: 'Suit alterations', text: 'Jackets and trousers tailored to fit.', photo: 'assets/home/alterations/suit-alterations.jpg' },
         { title: 'Zipper replacement', text: 'Broken zips replaced on any garment.', photo: 'assets/home/alterations/zipper-replacement.jpg' },
         { title: 'Clothing resizing', text: 'Clothes taken in or let out a size.', photo: 'assets/home/alterations/clothing-resizing.jpg' },
-        { title: 'Wedding dress alterations', text: 'Bridal gowns fitted, hemmed and bustled.', photo: 'assets/home/alterations/wedding-dress.jpg' },
         { title: 'Uniform alterations', text: 'Work and school uniforms adjusted.', photo: 'assets/home/alterations/uniforms.jpg' },
         { title: 'Sleeve shortening', text: 'Sleeves shortened on jackets and shirts.', photo: 'assets/home/alterations/sleeve-shortening.jpg' },
         { title: 'Clothing repairs', text: 'Tears, seams and holes mended.', photo: 'assets/home/alterations/clothing-repairs.jpg' },
@@ -85,7 +84,6 @@ window.SITE = {
         { title: 'Skirt alterations', text: 'Skirts hemmed, taken in or let out.', photo: 'assets/home/alterations/skirt-alterations.jpg' },
         { title: 'Shirt tapering', text: 'Shirts slimmed for a tailored fit.', photo: 'assets/home/alterations/shirt-tapering.jpg' },
         { title: 'Button replacement', text: 'Missing buttons replaced, loose ones secured.', photo: 'assets/home/alterations/button-replacement.jpg' },
-        { title: 'Leather clothing repairs', text: 'Leather repaired, hemmed and fitted.', photo: 'assets/home/alterations/leather-repairs.jpg' },
         { title: 'Curtain hemming', text: 'Curtains shortened or lengthened.', photo: 'assets/home/alterations/curtain-hemming.jpg' },
       ],
     },
@@ -96,14 +94,10 @@ window.SITE = {
       items: [
         { title: 'Custom logo embroidery', text: 'Your logo stitched onto shirts and polos.', photo: 'assets/home/embroidery/custom-logo.jpg' },
         { title: 'Company uniforms', text: 'Matching branded uniforms for your team.', photo: 'assets/home/embroidery/company-uniforms.jpg' },
-        { title: 'Hats and caps embroidery', text: 'Logos and lettering on caps and hats.', photo: 'assets/home/embroidery/hats-caps.jpg' },
-        { title: 'Jackets and coats', text: 'Chest and back logos on outerwear.', photo: 'assets/home/embroidery/jackets-coats.jpg' },
         { title: 'Names and initials', text: 'Names and initials in your font and colour.', photo: 'assets/home/embroidery/names-initials.jpg' },
         { title: 'School uniforms', text: 'Crests and names on school wear.', photo: 'assets/home/embroidery/school-uniforms.jpg' },
-        { title: 'Custom patches and badges', text: 'Patches made to your design.', photo: 'assets/home/embroidery/patches-badges.jpg' },
-        { title: 'Sports jerseys', text: 'Names, numbers and team logos.', photo: 'assets/home/embroidery/sports-jerseys.jpg' },
         { title: 'Monogramming', text: 'Monograms on towels, robes and clothing.', photo: 'assets/home/embroidery/monogramming.jpg' },
-        { title: 'Tote bags and backpacks', text: 'Names and logos on bags.', photo: 'assets/home/embroidery/tote-bags.jpg' },
+        { title: 'Tote bags', text: 'Names and logos on tote bags.', photo: 'assets/home/embroidery/tote-bags.jpg' },
         { title: 'Baby clothing and blankets', text: 'Personalised blankets and baby clothes.', photo: 'assets/home/embroidery/baby-clothing.jpg' },
         { title: 'Wedding and bridal embroidery', text: 'Monograms and dates on bridal pieces.', photo: 'assets/home/embroidery/wedding-bridal.jpg' },
       ],
