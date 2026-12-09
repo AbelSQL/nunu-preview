@@ -158,7 +158,7 @@
       ...['phone', 'whatsapp', 'email'].filter((k) => !c[k]),
     ];
     el.innerHTML = `
-      <section class="pg-hero">
+      <section class="pg-hero${h.logo ? ' pg-hero--green' : ''}">
         <div class="pg-hero-copy">
           <p class="pg-eyebrow">${esc(h.eyebrow)}</p>
           <h1 class="pg-h1">${h.title || ''}</h1>
@@ -168,7 +168,9 @@
             <a class="pg-btn pg-btn--ghost" href="#services">Our services</a>
           </div>
         </div>
-        ${photo(h.photo, 'Inside the Nunu studio', 'pg-hero-photo')}
+        ${h.logo
+          ? `<div class="pg-hero-logo"><img src="${esc(h.logo)}" alt="Nunu Fashion, Alteration and Embroidery logo" width="699" height="720" decoding="async"></div>`
+          : photo(h.photo, 'Inside the Nunu studio', 'pg-hero-photo')}
       </section>
 
       <section class="pg-section" aria-labelledby="what-title">
