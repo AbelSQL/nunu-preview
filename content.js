@@ -25,10 +25,16 @@ window.SITE = {
   // that button then shows as "coming soon" and does nothing.
   // The address also powers the "Get directions" button (opens Google Maps).
   contact: {
-    phone: '',        // e.g. '+1 555 123 4567'
-    email: '',        // e.g. 'hello@yourshop.com'
+    phone: '(301) 383-5111',
+    email: 'nunuembroidery@gmail.com',
     address: '3817 S George Mason Dr, Falls Church, VA 22041',
     hours: ['Monday – Saturday: 10 am – 5 pm', 'Sunday: Closed'],   // one line per entry
+    // Social pages: shown as "Follow us" links in Book a fitting and the footer.
+    // network: 'tiktok', 'facebook' or 'instagram'. Delete a line to remove it.
+    social: [
+      { network: 'tiktok', label: 'TikTok', handle: '@tina.1274', url: 'https://www.tiktok.com/@tina.1274' },
+      { network: 'facebook', label: 'Facebook', handle: 'Nunu on Facebook', url: 'https://www.facebook.com/share/1Mi9vzkyu5/' },
+    ],
   },
 
   hero: {

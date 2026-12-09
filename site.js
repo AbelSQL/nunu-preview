@@ -77,6 +77,39 @@
     }).join('');
   }
 
+  /* Social pages (TikTok, Facebook, Instagram): round icon links. */
+  const SOCIAL_ICONS = {
+    tiktok: '<path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.59-2.6 2.6 2.6 0 0 1 3.34-2.49V9.66a5.68 5.68 0 0 0-.75-.05A5.66 5.66 0 0 0 4.2 15.3 5.66 5.66 0 0 0 9.86 21a5.66 5.66 0 0 0 5.66-5.66V9.01a7.33 7.33 0 0 0 4.28 1.37V7.3s-1.88.09-3.2-1.48z"/>',
+    facebook: '<path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/>',
+    instagram: '<path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2c-2.7 0-3 0-4.1.1-2.7.1-4.6 2-4.7 4.7C3 7.9 3 8.3 3 11s0 3 .1 4.1c.1 2.7 2 4.6 4.7 4.7 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c2.7-.1 4.6-2 4.7-4.7.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-2.7-2-4.6-4.7-4.7C15 2 14.7 2 12 2zm0 1.7c2.6 0 2.9 0 4 .1 1.9.1 3 1.1 3.1 3.1.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 1.9-1.1 3-3.1 3.1-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-1.9-.1-3-1.1-3.1-3.1-.1-1-.1-1.3-.1-4s0-2.9.1-4c.1-1.9 1.1-3 3.1-3.1 1.1-.1 1.4-.1 4-.1z"/>',
+  };
+  const socialLinks = (list, cls) => (list || []).filter((x) => x && x.url).map((x) => `
+    <a class="${cls}" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.label || x.network)}${x.handle ? ` ${esc(x.handle)}` : ''} (opens in a new tab)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SOCIAL_ICONS[x.network] || ''}</svg>
+      <span>${esc(x.label || x.network)}</span>
+    </a>`).join('');
+
+  /* Footer on every page: contact details and social pages. */
+  function renderFooter(el) {
+    const c = SITE.contact || {};
+    const digits = String(c.phone || '').replace(/[^\d+]/g, '');
+    el.innerHTML = `
+      <div class="ft-inner">
+        <div class="ft-brand">
+          <p class="ft-name">Nunu Fashion</p>
+          <p class="ft-tag">Alterations, embroidery and Habesha fashion</p>
+          ${(c.social || []).length ? `<div class="ft-social">${socialLinks(c.social, 'ft-soc')}</div>` : ''}
+        </div>
+        <dl class="ft-info">
+          ${c.phone ? `<div><dt>Call</dt><dd><a href="tel:${esc(digits)}">${esc(c.phone)}</a></dd></div>` : ''}
+          ${c.email ? `<div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>` : ''}
+          ${c.address ? `<div><dt>Visit</dt><dd><a href="${esc(mapsLink(c.address))}" target="_blank" rel="noopener noreferrer">${esc(c.address)}</a></dd></div>` : ''}
+          <div><dt>Hours</dt><dd>${hoursHTML(c.hours)}</dd></div>
+        </dl>
+      </div>
+      <p class="ft-copy">© ${new Date().getFullYear()} Nunu Fashion</p>`;
+  }
+
   function serviceGroupsHTML(groups, c) {
     if (!groups.length) return '';
     const tabs = groups.map((g, i) => `
@@ -215,6 +248,7 @@
           <dl class="pg-book-info">
             <div><dt>Visit</dt><dd>${c.address ? `<a class="pg-addr" href="${esc(mapsLink(c.address))}" target="_blank" rel="noopener noreferrer">${esc(c.address)}</a>` : 'Address coming soon'}</dd></div>
             <div><dt>Hours</dt><dd>${hoursHTML(c.hours)}</dd></div>
+            ${(c.social || []).length ? `<div class="pg-book-follow"><dt>Follow us</dt><dd>${socialLinks(c.social, 'pg-soc')}</dd></div>` : ''}
           </dl>
         </div>
         <div class="pg-book-actions">
@@ -466,6 +500,8 @@
   const habesha = document.querySelector('[data-habesha]');
   if (habesha) renderHabesha(habesha);
   if (newIn) renderNewIn(newIn);
+  const footer = document.querySelector('[data-footer]');
+  if (footer) renderFooter(footer);
   setupViewer();
   window.addEventListener('hashchange', route);
   route();
