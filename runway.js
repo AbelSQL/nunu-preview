@@ -582,6 +582,8 @@
       const switched = this.mobile !== undefined && mobile !== this.mobile;
       this.mobile = mobile;
       this.mode = mobile ? (this.dataset.mstyle || 'classic') : (this.dataset.style || 'ring');
+      // Blurring every moving model each frame is heavy on phones: phones follow data-mblur.
+      this.blurOn = (mobile ? this.dataset.mblur : this.dataset.blur) === 'true';
       if (switched) {
         if (!mobile) this.dockSheet();
         this.cur = this.target; this.vel = 0;

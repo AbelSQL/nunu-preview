@@ -142,7 +142,7 @@
         <span class="pg-teaser-body">
           <span class="pg-h3">${esc(f.title)}</span>
           <span class="pg-text">${esc(f.text)}</span>
-          <span class="pg-teaser-more">${esc(f.more || 'Try the look')} →</span>
+          <span class="pg-teaser-more">${esc(f.more || 'Try the look')}&nbsp;→</span>
         </span>
       </a>`;
   }
@@ -169,7 +169,7 @@
           </div>
         </div>
         ${h.logo
-          ? `<div class="pg-hero-logo"><img src="${esc(h.logo)}" alt="Nunu Fashion, Alteration and Embroidery logo" width="699" height="720" decoding="async"></div>`
+          ? `<div class="pg-hero-logo"><img src="${esc(h.logo)}" alt="Nunu Fashion, Alteration and Embroidery logo" width="699" height="720" decoding="async" fetchpriority="high"></div>`
           : photo(h.photo, 'Inside the Nunu studio', 'pg-hero-photo')}
       </section>
 
@@ -185,7 +185,7 @@
               <span class="pg-teaser-body">
                 <span class="pg-h3">${esc(g.label)}</span>
                 <span class="pg-text">${esc(g.intro)}</span>
-                <span class="pg-teaser-more">See all ${(g.items || []).length} ${esc(g.label.toLowerCase().replace(/s$/, ''))} services →</span>
+                <span class="pg-teaser-more">See all ${(g.items || []).length} ${esc(g.label.toLowerCase().replace(/s$/, ''))} services&nbsp;→</span>
               </span>
             </a>`).join('')}
           ${newBrandTeaser(SITE.newBrand)}
@@ -302,7 +302,7 @@
     const tabs = groups.map((g, i) => `
       <button type="button" class="pg-seg-btn" role="tab" id="tab-${esc(g.id)}" aria-controls="${esc(g.id)}"
         aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-svc-tab="${esc(g.id)}">
-        <span class="pg-seg-long">${esc(g.label)}</span><span class="pg-seg-short" aria-hidden="true">${esc(g.short || g.label)}</span>
+        <span class="pg-seg-long">${esc(g.label)}</span><span class="pg-seg-short">${esc(g.short || g.label)}</span>
         <span class="pg-seg-count">${(g.items || []).length}</span>
       </button>`).join('');
     const panels = groups.map((g, i) => `
@@ -344,7 +344,7 @@
         <span class="pg-teaser-body">
           <span class="pg-h3">${esc(nb.title)}</span>
           <span class="pg-text">${esc(nb.text)}</span>
-          <span class="pg-teaser-more">${esc(nb.more || 'See the new clothes')} →</span>
+          <span class="pg-teaser-more">${esc(nb.more || 'See the new clothes')}&nbsp;→</span>
         </span>
       </a>`;
   }

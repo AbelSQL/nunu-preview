@@ -46,7 +46,7 @@ window.SITE = {
     text: 'Expert alterations, hand-finished embroidery and repairs for everyday clothes, special-occasion wear and traditional Habesha dress.',
     photo: 'assets/home/hero.jpg',
     // The logo shown big on the green band at the top of Home (used instead of the photo).
-    logo: 'assets/logo/nunu-logo.png',
+    logo: 'assets/logo/nunu-logo.webp',
   },
 
   // "New Brand Clothes for Men and Women" tab, and its card on Home under "Our services".
