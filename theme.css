@@ -138,16 +138,12 @@ runway-section .rw__stage::after {
 .pg-book .pg-eyebrow { color: rgb(255 255 255 / .8); }
 .pg-book .pg-lead { color: rgb(255 255 255 / .85); }
 .pg-book-btn { border-color: rgb(255 255 255 / .35); border-radius: 14px; }
-/* "Book online" (Google Calendar booking page) is the main action */
+/* "Get directions" is the main (white) action */
 a.pg-book-btn--main { background: #fff; color: var(--th-navy); border-color: #fff; }
 a.pg-book-btn--main small { color: var(--th-muted); }
 a.pg-book-btn--main:hover { background: #fff; box-shadow: 0 14px 30px -16px rgb(0 0 0 / .45); }
-.pg-book-embed {
-  grid-column: 1 / -1; margin-top: 8px; background: #fff; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 24px 50px -30px rgb(0 0 0 / .5);
-}
-.pg-book-embed iframe { display: block; width: 100%; height: 680px; border: 0; }
-@media (max-width: 749px) { .pg-book-embed iframe { height: 760px; } }
+.pg-addr { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .45); text-underline-offset: 4px; }
+.pg-addr:hover { text-decoration-color: #fff; }
 a.pg-book-btn:hover { color: var(--th-navy); }
 
 /* ---------- Styling bag ---------- */
@@ -159,16 +155,16 @@ a.pg-book-btn:hover { color: var(--th-navy); }
 .brand-logo-img { width: auto; height: 66px; object-fit: contain; }
 @media (max-width: 749px) { .brand-logo-img { width: auto; height: 44px; } }
 
-/* ---------- Home: deep green band with the logo ---------- */
-.pg-hero--green { background: #1e3932; color: #fff; border-bottom: 0; }
-.pg-hero--green .pg-h1 { color: #fff; }
-.pg-hero--green .pg-h1::after { background: #d4e9e2; }
-.pg-hero--green .pg-eyebrow { color: #d4e9e2; }
-.pg-hero--green .pg-lead { color: rgb(255 255 255 / .85); }
-.pg-hero--green .pg-btn { background: #fff; color: #1e3932; border-color: #fff; }
-.pg-hero--green .pg-btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
-.pg-hero--green .pg-btn--ghost:hover { background: rgb(255 255 255 / .12); color: #fff; }
-.pg-hero--green a:focus-visible { outline-color: #fff; }
+/* ---------- Home: top band with the logo, same blue as "Book a fitting" ---------- */
+.pg-hero--brand { background: var(--th-grad); color: #fff; border-bottom: 0; }
+.pg-hero--brand .pg-h1 { color: #fff; }
+.pg-hero--brand .pg-h1::after { background: rgb(255 255 255 / .7); }
+.pg-hero--brand .pg-eyebrow { color: rgb(255 255 255 / .8); }
+.pg-hero--brand .pg-lead { color: rgb(255 255 255 / .85); }
+.pg-hero--brand .pg-btn { background: #fff; color: var(--th-navy); border-color: #fff; }
+.pg-hero--brand .pg-btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+.pg-hero--brand .pg-btn--ghost:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.pg-hero--brand a:focus-visible { outline-color: #fff; }
 .pg-hero-logo { display: grid; place-items: center; }
 .pg-hero-logo img { display: block; width: 100%; max-width: 520px; height: auto; max-height: min(72vh, 560px); object-fit: contain; }
 @media (max-width: 749px) {

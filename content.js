@@ -21,22 +21,13 @@
    ========================================================================== */
 
 window.SITE = {
-  // Booking buttons. Leave a value empty ('') until you have it — that
-  // button then shows as "coming soon" and does nothing.
+  // Booking is by phone and email. Leave a value empty ('') until you have it —
+  // that button then shows as "coming soon" and does nothing.
+  // The address also powers the "Get directions" button (opens Google Maps).
   contact: {
-    // ONLINE BOOKING (Google Calendar appointment schedule)
-    // 1. In Google Calendar (owner's account): Create → Appointment schedule. Set the
-    //    days, hours and appointment length, then Save.
-    // 2. Open the schedule → Share → copy the "Booking page" link, or
-    //    Website embed → copy the address inside src="…" (starts with
-    //    https://calendar.google.com/calendar/appointments/…).
-    // 3. Paste it below. Every booking is then added to the owner's Google Calendar
-    //    and Google emails the date and time.
-    booking: '',      // e.g. 'https://calendar.app.google/AbCd1234' or the …/appointments/schedules/… address
     phone: '',        // e.g. '+1 555 123 4567'
-    whatsapp: '',     // number with country code, e.g. '15551234567'
     email: '',        // e.g. 'hello@yourshop.com'
-    address: '',      // e.g. '123 Main Street, Your City'
+    address: '3817 S George Mason Dr, Falls Church, VA 22041',
     hours: '',        // e.g. 'Mon–Sat · 10:00–18:00'
   },
 

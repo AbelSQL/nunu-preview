@@ -29,42 +29,27 @@
   }
 
   /* ---------- Home ---------- */
-  /* Google Calendar appointment schedule: a booking-page link, and (when it is the long
-     calendar.google.com/…/appointments/… address) an embeddable version of the same page. */
-  function bookingInfo(c) {
-    let url;
-    try { url = new URL(String(c.booking || '').trim()); } catch (_) { return { link: '', embed: '' }; }
-    if (url.protocol !== 'https:') return { link: '', embed: '' };
-    const link = url.href;
-    let embed = '';
-    if (url.hostname === 'calendar.google.com' && url.pathname.startsWith('/calendar/appointments/')) {
-      url.searchParams.set('gv', 'true');
-      embed = url.href;
-    }
-    return { link, embed };
-  }
+  /* Booking: call or email. Plus "Get directions" to the studio (Google Maps). */
+  const mapsLink = (address) => address
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : '';
 
   function contactButtons(c) {
     const digits = (s) => String(s || '').replace(/[^\d+]/g, '');
-    const booking = bookingInfo(c);
     const items = [
-      { key: 'booking', label: 'Book online', href: booking.link, detail: 'Pick a day and time',
-        icon: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>' },
       { key: 'phone', label: 'Call us', href: c.phone && `tel:${digits(c.phone)}`, detail: c.phone,
         icon: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>' },
-      { key: 'whatsapp', label: 'WhatsApp', detail: c.whatsapp && `+${digits(c.whatsapp).replace(/^\+/, '')}`,
-        href: c.whatsapp && `https://wa.me/${digits(c.whatsapp).replace(/^\+/, '')}?text=${encodeURIComponent('Hello! I would like to book a fitting.')}`,
-        icon: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.3 1.8 2.7 4.2 4.5 4.5l1-1 1.8.8-.3 1.4c-3 .3-7.5-4.2-7.2-7.2l1.4-.3.8 1.8-1 1z"/>' },
       { key: 'email', label: 'Email', href: c.email && `mailto:${c.email}?subject=${encodeURIComponent('Booking request')}`, detail: c.email,
         icon: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>' },
+      { key: 'directions', label: 'Get directions', href: mapsLink(c.address), detail: c.address,
+        icon: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>' },
     ];
     return items.map((b) => {
       const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b.icon}</svg>`;
       if (!b.href) {
         return `<span class="pg-book-btn is-off" aria-disabled="true">${svg}<span><strong>${b.label}</strong><small>Coming soon</small></span></span>`;
       }
-      const ext = b.key === 'whatsapp' || b.key === 'booking' ? ' target="_blank" rel="noopener noreferrer"' : '';
-      const cls = b.key === 'booking' ? 'pg-book-btn pg-book-btn--main' : 'pg-book-btn';
+      const ext = b.key === 'directions' ? ' target="_blank" rel="noopener noreferrer"' : '';
+      const cls = b.key === 'directions' ? 'pg-book-btn pg-book-btn--main' : 'pg-book-btn';
       return `<a class="${cls}" href="${esc(b.href)}"${ext}>${svg}<span><strong>${b.label}</strong><small>${esc(b.detail)}</small></span></a>`;
     }).join('');
   }
@@ -152,13 +137,9 @@
     const c = SITE.contact || {};
     const groups = SITE.serviceGroups || [];   // Home shows one teaser card per group
     const gallery = SITE.gallery || [];
-    const booking = bookingInfo(c);
-    const missing = [
-      ...(booking.link ? [] : ['online booking link']),
-      ...['phone', 'whatsapp', 'email'].filter((k) => !c[k]),
-    ];
+    const missing = ['phone', 'email'].filter((k) => !c[k]);
     el.innerHTML = `
-      <section class="pg-hero${h.logo ? ' pg-hero--green' : ''}">
+      <section class="pg-hero${h.logo ? ' pg-hero--brand' : ''}">
         <div class="pg-hero-copy">
           <p class="pg-eyebrow">${esc(h.eyebrow)}</p>
           <h1 class="pg-h1">${h.title || ''}</h1>
@@ -207,20 +188,16 @@
         <div class="pg-book-copy">
           <p class="pg-eyebrow pg-eyebrow--light">Book</p>
           <h2 class="pg-h2" id="book-title">Book a fitting</h2>
-          <p class="pg-lead">Tell us what you need altered, repaired or embroidered and we will find a time that suits you.</p>
+          <p class="pg-lead">Call or email us with what you need altered, repaired or embroidered and we will find a time that suits you.</p>
           <dl class="pg-book-info">
-            <div><dt>Visit</dt><dd>${c.address ? esc(c.address) : 'Address coming soon'}</dd></div>
+            <div><dt>Visit</dt><dd>${c.address ? `<a class="pg-addr" href="${esc(mapsLink(c.address))}" target="_blank" rel="noopener noreferrer">${esc(c.address)}</a>` : 'Address coming soon'}</dd></div>
             <div><dt>Hours</dt><dd>${c.hours ? esc(c.hours) : 'Opening hours coming soon'}</dd></div>
           </dl>
         </div>
         <div class="pg-book-actions">
           ${contactButtons(c)}
-          ${missing.length ? `<p class="pg-owner-note">Owner: add your ${missing.join(', ')} in content.js to switch ${missing.length > 1 ? 'these buttons' : 'this button'} on.</p>` : ''}
+          ${missing.length ? `<p class="pg-owner-note">Owner: add your ${missing.map((k) => (k === 'phone' ? 'phone number' : k)).join(' and ')} in content.js to switch ${missing.length > 1 ? 'these buttons' : 'this button'} on.</p>` : ''}
         </div>
-        ${booking.embed ? `
-        <div class="pg-book-embed">
-          <iframe src="${esc(booking.embed)}" title="Book an appointment with Nunu" loading="lazy"></iframe>
-        </div>` : ''}
       </section>`;
     wirePhotos(el);
   }
