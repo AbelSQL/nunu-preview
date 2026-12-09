@@ -137,7 +137,6 @@ runway-section .rw__stage::after {
 .pg-book .pg-h2 { color: #fff; }
 .pg-book .pg-h2::after { background: rgb(255 255 255 / .7); }
 .pg-book .pg-eyebrow { color: rgb(255 255 255 / .8); }
-.pg-book .pg-eyebrow::before { background: rgb(255 255 255 / .8); }
 .pg-book .pg-lead { color: rgb(255 255 255 / .85); }
 .pg-book-btn { border-color: rgb(255 255 255 / .35); border-radius: 14px; }
 /* "Book online" (Google Calendar booking page) is the main action */

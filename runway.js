@@ -207,7 +207,7 @@
           </div>
           <span class="rw__sr" aria-live="polite" aria-atomic="true" data-rw-live></span>
         </div>
-        <div class="rw__stage" data-rw-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Nunu Habesha Fashions and Jewelry — try the look; use arrow keys or swipe to change look">
+        <div class="rw__stage" data-rw-stage tabindex="0" role="region" aria-roledescription="carousel" aria-label="Nunu Habesha Fashions and Jewelry, try the look; use arrow keys or swipe to change look">
           <div class="rw__actors" data-rw-actors>${LOOKS.map(bodyHTML).join('')}</div>
           <div class="rw__heroes" data-rw-heroes>${LOOKS.map(heroHTML).join('')}</div>
           <span class="rw__sweep"></span>
@@ -342,7 +342,7 @@
   function exportBag() {
     const lines = Bag.entries.map((e) => ({ e, f: Bag.find(e.id) })).filter((r) => r.f).map(({ e, f }) =>
       `${f.item.name} (${f.item.type}) · ${/^\d/.test(f.variant.o[0]) ? 'Waist' : 'Size'} ${f.variant.o[0]} · Quantity ${e.quantity}\nFrom the look “${f.item.look}”`);
-    const text = [`${BRAND_FULL.toUpperCase()} — STYLING SHORTLIST`, 'Pieces saved from Try the Look.', '', ...lines].join('\n\n');
+    const text = [`${BRAND_FULL.toUpperCase()} STYLING SHORTLIST`, 'Pieces saved from Try the Look.', '', ...lines].join('\n\n');
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const href = URL.createObjectURL(blob);
     const a = document.createElement('a');

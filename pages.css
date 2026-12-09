@@ -19,10 +19,6 @@
 .pg-eyebrow {
   margin: 0 0 14px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--pg-muted);
 }
-.pg-eyebrow::before {
-  content: ""; display: inline-block; width: 18px; height: 1px; margin-right: 10px;
-  vertical-align: middle; background: var(--pg-thread);
-}
 .pg-eyebrow--light { color: rgb(255 255 255 / .7); }
 .pg-h1 {
   margin: 0; font-weight: 400; font-size: clamp(40px, 6.2vw, 84px); line-height: .98; letter-spacing: -.03em;

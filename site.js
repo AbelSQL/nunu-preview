@@ -362,8 +362,8 @@
   /* ---------- Tabs ---------- */
   const TITLES = {
     home: 'Nunu Alterations and Embroidery',
-    services: 'Services — Nunu Alterations and Embroidery',
-    'new-in': 'New Brand Clothes for Men and Women — Nunu',
+    services: 'Services · Nunu Alterations and Embroidery',
+    'new-in': 'New Brand Clothes for Men and Women · Nunu',
     looks: 'Nunu Habesha Fashions and Jewelry',
   };
   const ALIASES = { '': 'home', women: 'looks', men: 'looks' };
