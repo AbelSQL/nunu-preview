@@ -346,3 +346,35 @@ html.pg-lb-open, html.pg-lb-open body { overflow: hidden; }
   .ft-inner { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .ft-info { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+
+/* ---------- Habesha: call to order ---------- */
+.pg-habesha-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pg-order-main { text-transform: none; letter-spacing: 0; gap: 10px; border-radius: 999px; background: var(--th-grad); border: 0; color: #fff; font-size: 15px; font-weight: 700; padding: 0 26px; }
+.pg-order-main svg { width: 20px; height: 20px; }
+.pg-order-num { font-weight: 500; opacity: .85; margin-left: 4px; }
+.pg-order-note { margin: 0; max-width: 40ch; font-size: 13px; line-height: 1.5; color: var(--th-muted); }
+.pg-habesha .pg-product { display: flex; flex-direction: column; }
+.pg-order {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; align-self: flex-start;
+  min-height: 40px; margin-top: auto; padding: 0 16px 0 13px; border: 1px solid var(--th-navy); border-radius: 999px;
+  color: var(--th-navy); font-size: 13px; font-weight: 700; white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.pg-habesha .pg-product .pg-text { margin-bottom: 12px; }
+.pg-order svg { width: 16px; height: 16px; flex: none; }
+.pg-order:hover { background: var(--th-navy); color: #fff; }
+.pg-order:focus-visible, .pg-order-main:focus-visible { outline: 2px solid var(--th-blue); outline-offset: 3px; }
+.pg-lb-order {
+  display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 44px; padding: 0 18px 0 14px;
+  border-radius: 999px; background: #fff; color: var(--th-navy); font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.pg-lb-order[hidden] { display: none; }
+.pg-lb-order svg { width: 18px; height: 18px; }
+.pg-lb-order:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 749px) {
+  .pg-habesha-intro { width: 100%; }
+  .pg-order-main { width: 100%; }
+  .pg-order { align-self: stretch; padding: 0 10px; font-size: 12.5px; }
+  /* viewer: caption on top, "Call to order" below it, beside the arrows */
+  .pg-lb.has-order .pg-lb-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+}

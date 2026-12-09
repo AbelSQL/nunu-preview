@@ -56,10 +56,17 @@
     return lines.length ? lines.map(esc).join('<br>') : 'Opening hours coming soon';
   };
 
+  /* tel: link for a phone number; US numbers get +1 so they dial from any phone. */
+  const telHref = (phone) => {
+    let d = String(phone || '').replace(/[^\d+]/g, '');
+    if (/^\d{10}$/.test(d)) d = `+1${d}`;
+    return d ? `tel:${d}` : '';
+  };
+  const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+
   function contactButtons(c) {
-    const digits = (s) => String(s || '').replace(/[^\d+]/g, '');
     const items = [
-      { key: 'phone', label: 'Call us', href: c.phone && `tel:${digits(c.phone)}`, detail: c.phone,
+      { key: 'phone', label: 'Call us', href: telHref(c.phone), detail: c.phone,
         icon: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>' },
       { key: 'email', label: 'Email', href: c.email && `mailto:${c.email}?subject=${encodeURIComponent('Booking request')}`, detail: c.email,
         icon: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/>' },
@@ -92,7 +99,6 @@
   /* Footer on every page: contact details and social pages. */
   function renderFooter(el) {
     const c = SITE.contact || {};
-    const digits = String(c.phone || '').replace(/[^\d+]/g, '');
     el.innerHTML = `
       <div class="ft-inner">
         <div class="ft-brand">
@@ -101,7 +107,7 @@
           ${(c.social || []).length ? `<div class="ft-social">${socialLinks(c.social, 'ft-soc')}</div>` : ''}
         </div>
         <dl class="ft-info">
-          ${c.phone ? `<div><dt>Call</dt><dd><a href="tel:${esc(digits)}">${esc(c.phone)}</a></dd></div>` : ''}
+          ${c.phone ? `<div><dt>Call</dt><dd><a href="${esc(telHref(c.phone))}">${esc(c.phone)}</a></dd></div>` : ''}
           ${c.email ? `<div><dt>Email</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>` : ''}
           ${c.address ? `<div><dt>Visit</dt><dd><a href="${esc(mapsLink(c.address))}" target="_blank" rel="noopener noreferrer">${esc(c.address)}</a></dd></div>` : ''}
           <div><dt>Hours</dt><dd>${hoursHTML(c.hours)}</dd></div>
@@ -333,6 +339,10 @@
     const H = window.HABESHA || {};
     const groups = (H.groups || []).filter((g) => g && g.id);
     if (!groups.length) return;
+    const phone = (SITE.contact || {}).phone;
+    const tel = telHref(phone);
+    const orderBtn = (name) => tel
+      ? `<a class="pg-order" href="${esc(tel)}" aria-label="Call ${esc(phone)} to order ${esc(name)}">${PHONE_ICON}<span>Call to order</span></a>` : '';
     const tabs = groups.map((g, i) => `
       <button type="button" class="pg-seg-btn" role="tab" id="tab-${esc(g.id)}" aria-controls="${esc(g.id)}"
         aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-svc-tab="${esc(g.id)}">
@@ -348,6 +358,7 @@
               ${p.tag ? `<span class="pg-tag">${esc(p.tag)}</span>` : ''}
               <h3 class="pg-h3">${esc(p.name)}</h3>
               <p class="pg-text">${esc(p.description)}</p>
+              ${orderBtn(p.name)}
             </article>`).join('')}
         </div>` : '<p class="pg-empty">Photos are on their way. Check back soon.</p>'}
       </div>`).join('');
@@ -358,7 +369,11 @@
             <p class="pg-eyebrow">Nunu Habesha</p>
             <h2 class="pg-h2" id="habesha-title">${esc(H.title || 'Explore the collection')}</h2>
           </div>
-          <p class="pg-text pg-newin-sub">${esc(H.text || '')}</p>
+          <div class="pg-habesha-intro">
+            <p class="pg-text pg-newin-sub">${esc(H.text || '')}</p>
+            ${tel ? `<a class="pg-btn pg-order-main" href="${esc(tel)}">${PHONE_ICON}<span>Call to order <span class="pg-order-num">${esc(phone)}</span></span></a>
+            <p class="pg-order-note">See something you like? Call us to order, ask about sizes or have it made to measure.</p>` : ''}
+          </div>
         </div>
         <div class="pg-seg" role="tablist" aria-label="Collection" data-active="${esc(groups[0].id)}">
           <span class="pg-seg-thumb" aria-hidden="true"></span>${tabs}
@@ -396,6 +411,7 @@
       </div>
       <div class="pg-lb-bar">
         <p class="pg-lb-cap"><strong></strong><span></span></p>
+        <a class="pg-lb-order" href="#" hidden>${PHONE_ICON}<span>Call to order</span></a>
         <p class="pg-lb-count" aria-live="polite"></p>
       </div>
       <button type="button" class="pg-lb-btn pg-lb-close" aria-label="Close">${ICON('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
@@ -406,6 +422,8 @@
     const capT = dlg.querySelector('.pg-lb-cap strong');
     const capX = dlg.querySelector('.pg-lb-cap span');
     const count = dlg.querySelector('.pg-lb-count');
+    const order = dlg.querySelector('.pg-lb-order');
+    const phone = (SITE.contact || {}).phone;
     let list = [], i = 0, opener = null;
 
     const show = (k) => {
@@ -419,6 +437,14 @@
       capT.textContent = b.dataset.title || '';
       capX.textContent = b.dataset.text || '';
       count.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
+      // Habesha clothes and jewelry can be ordered by phone
+      const canOrder = !!(phone && b.closest('.pg-habesha'));
+      order.hidden = !canOrder;
+      dlg.classList.toggle('has-order', canOrder);
+      if (canOrder) {
+        order.href = telHref(phone);
+        order.setAttribute('aria-label', `Call ${phone} to order ${b.dataset.title || 'this piece'}`);
+      }
       dlg.classList.toggle('is-single', list.length < 2);
       // warm the next photo so swiping feels instant
       if (list.length > 1) { const n = new Image(); n.src = list[(i + 1) % list.length].dataset.zoom; }
