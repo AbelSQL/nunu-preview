@@ -1,0 +1,12 @@
+# Hostinger (Apache): make updates show up right away.
+# Pages, styles and scripts are checked for a newer version on every visit
+# (cheap: unchanged files come back as "304 Not Modified").
+# Photos are kept for a day.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|svg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
